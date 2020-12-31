@@ -3,4 +3,4 @@ The **Clean** **C**ode **a**nd **D**esign **E**ducational **T**ool is an artific
 
 # Use Case Overview
 The Platform, or back-end part of the system, consists of four high-level modules that enable different use cases, as illustrated below.
-![](/images/use-cases.png "Overview of the use cases supported by Clean CaDET")
+[[/images/use-cases.png|"Overview of the use cases supported by Clean CaDET"]]
