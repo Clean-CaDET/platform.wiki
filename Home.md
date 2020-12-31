@@ -9,6 +9,7 @@ As an educational tool, Clean CaDET supports several use cases for enhancing the
 1. Browsing a curated catalog of educational content related to code quality.
 2. Receiving personalized feedback and learning content based on user preferences and behavior.
 3. Participating in refactoring and code quality assessment challenges.
+
 The [Smart Tutor](https://github.com/Clean-CaDET/platform/wiki/Smart-Tutor) page describes the listed use cases in more detail.
 ## B. Code Quality Analysis
 TODO
