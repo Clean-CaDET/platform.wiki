@@ -14,5 +14,15 @@ The Dataset Explorer enables configurable building of a dataset that is ready fo
 
 The following figure illustrates an output of the described use case. Each code smell is represented by a single tab, where the heuristic columns are defined based on the heuristics model. The rows are populated from the prepared dataset, where each row is an instance from a project.
 [[/images/use-cases/dsexplorer-output.png]]
+
 # Querying annotated datasets
-Determining disagreement between annotators from imported annotations.
+The Dataset Explorer comes with a modest annotated dataset that contains code snippets from the following C# projects (precise commit hash included in URL):
+* [BurningKnight](https://github.com/egordorichev/BurningKnight/tree/a55594c11ab681087356af2c129c2d493eba4bd2)
+* [ShopifySharp](https://github.com/nozzlegear/ShopifySharp/tree/a95f4e3b20dd5d14a1225a48aa2b7e8b3cb15547)
+* [Core2D](https://github.com/wieslawsoltes/Core2D/tree/ca290ba82ac571439640af4cb248b2c1e42091d0)
+* [ShareX](https://github.com/ShareX/ShareX/tree/c9a71ed00eda0e7c5a45237b9bcd3f8f614cda63)
+* [OpenRA](https://github.com/OpenRA/OpenRA/tree/920d00bbae9fa8e62387bbff705ca4bea6a26677)
+
+Through the querying functionality, researchers can explore this starting set, as well as any additional annotations they import to explore:
+* Code snippets for which annotators disagree regarding the presence or severity of a quality issue.
+* Metrics regarding the annotated projects, such as total number of instances, number of positive instances, number of instances with severity X, etc.
