@@ -1,10 +1,18 @@
-Here we describe the Dataset Explorer module through the use cases it supports.
-
+Here we describe the Dataset Explorer module through the use cases it supports, as shown below.
+[[/images/use-cases/dsexplorer.png]]
 # Building your dataset
 Datasets provide the basis for developing machine learning models. For code quality assessment, datasets include [code snippets](https://github.com/Clean-CaDET/platform/wiki/Glossary#code-snippet) that have been annotated for the presence and severity of code smells or other quality issues. For example, we might label that a class suffers from the [Large Class](https://github.com/Clean-CaDET/platform/wiki/Glossary#large-class) code smell with a severity of 3, signaling that the class is a god class.
 
-The Dataset Explorer provides several functions for assisting researchers with developing their dataset. These include:
-* Configurable building of a dataset that is ready for labeling from one or more code repositories.
-* Determining disagreement between annotators from imported annotations.
+The Dataset Explorer enables configurable building of a dataset that is ready for labeling from one or more code repositories. The main success scenario has the following steps:
+1. The researcher defines one or more URLs that point to code repositories. This can either be a location on the local disk, or a link to a repository hosting service, such as GitHub.
+2. The Dataset Explorer invokes the Repository Compiler module, which processes the repository and its code to create a CaDET model of the project.
+3. The researcher defines a filtering strategy either for each CaDET project or for all of them. The filtering strategy defines the criteria for excluding certain code snippets. Examples include excluding object constructor functions, functions with less than 5 lines of code, or classes with less than 4 fields.
+4. The Dataset Explorer applies the filtering strategy and constructs the annotation-ready dataset.
+5. The researcher supplies the code quality issues they would like to annotate, along with any heuristics that decompose this issue. We further describe our smells and heuristics model in our [Glossary](https://github.com/Clean-CaDET/platform/wiki/Glossary#code-smells).
+6. The researcher selects the format for exporting the dataset. Currently only excel is supported.
+7. The Dataset Explorer builds the template based on the heuristic model and populates it with instances from the dataset, delivering the output to the researcher.
 
-## Annotation-ready dataset
+The following figure illustrates an output of the described use case. Each code smell is represented by a single tab, where the heuristic columns are defined based on the heuristics model. The rows are populated from the prepared dataset, where each row is an instance from a project.
+[[/images/use-cases/dsexplorer-output.png]]
+# Querying annotated datasets
+Determining disagreement between annotators from imported annotations.
