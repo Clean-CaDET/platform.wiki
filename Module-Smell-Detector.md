@@ -1,1 +1,1 @@
-TODO
+This module is charged with hosting and coordinating rule engines and machine learning models for code smell detection. The smell detection models are invoked through implementations of the IDetector strategy, taking the CaDETModel as input, and output a set of identified issues.
