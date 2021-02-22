@@ -12,20 +12,20 @@ As an educational tool, Clean CaDET aims to support several use cases for enhanc
 2. Receiving personalized feedback and learning content based on user preferences and behavior.
 3. Participating in refactoring and code quality assessment challenges.
 
-The [*Smart Tutor*](https://github.com/Clean-CaDET/platform/wiki/Module:-Smart-Tutor) page describes the module in more detail.
+The [*Smart Tutor*](https://github.com/Clean-CaDET/platform/wiki/Module-Smart-Tutor) page describes the module in more detail.
 ## B. Code Quality Analysis
 As a code analysis tool, Clean CaDET aims to support code smell detection using various AI algorithms, from rule engines to machine learning models. Analyzing C# and Java code is the current focus.
 The primary data flow for this use case entails:
 1. Sending the code from an IDE (using a *Clean CaDET Plugin*) to the *Repository Compiler*.
-2. [*Repository Compiler*](https://github.com/Clean-CaDET/platform/wiki/Module:-Repository-Compiler) processing:
+2. [*Repository Compiler*](https://github.com/Clean-CaDET/platform/wiki/Module-Repository-Compiler) processing:
    1. Transforming the (C# and Java) code into an abstract CaDETModel.
    2. Sending the CaDETModel to the *Smell Detector* for AI-based analysis.
-3. [*Smell Detector*](https://github.com/Clean-CaDET/platform/wiki/Module:-Smell-Detector) processing:
+3. [*Smell Detector*](https://github.com/Clean-CaDET/platform/wiki/Module-Smell-Detector) processing:
    1. Applying the quality analysis algorithms and identifying issues.
    2. Sending the identified issues to the *Smart Tutor* for feedback selection.
-4. [*Smart Tutor*](https://github.com/Clean-CaDET/platform/wiki/Module:-Smart-Tutor) processing:
+4. [*Smart Tutor*](https://github.com/Clean-CaDET/platform/wiki/Module-Smart-Tutor) processing:
    1. Selecting suitable educational content based on learner's profile and identified issues.
    2. Sending the educational content to the *IDE Plugin*, along with the identified issues.
 ## C. AI Development
 Through our study of code smells and AI-based code quality analysis, we are developing a set of tools to support our work.
-The [*Dataset Explorer*](https://github.com/Clean-CaDET/platform/wiki/Module:-Dataset-Explorer) helps us develop and query datasets of code quality issues.
+The [*Dataset Explorer*](https://github.com/Clean-CaDET/platform/wiki/Module-Dataset-Explorer) helps us develop and query datasets of code quality issues.
