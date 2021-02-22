@@ -12,7 +12,7 @@ As an educational tool, Clean CaDET aims to support several use cases for enhanc
 2. Receiving personalized feedback and learning content based on user preferences and behavior.
 3. Participating in refactoring and code quality assessment challenges.
 
-The [Smart Tutor](https://github.com/Clean-CaDET/platform/wiki/Module:-Smart-Tutor) page describes the module in more detail.
+The [*Smart Tutor*](https://github.com/Clean-CaDET/platform/wiki/Module:-Smart-Tutor) page describes the module in more detail.
 ## B. Code Quality Analysis
 As a code analysis tool, Clean CaDET aims to support code smell detection using various AI algorithms, from rule engines to machine learning models. Analyzing C# and Java code is the current focus.
 The primary data flow for this use case entails:
