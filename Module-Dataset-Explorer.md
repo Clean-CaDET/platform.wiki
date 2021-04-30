@@ -22,6 +22,7 @@ The Dataset Explorer comes with a modest annotated dataset that contains code sn
 * [Core2D](https://github.com/wieslawsoltes/Core2D/tree/ca290ba82ac571439640af4cb248b2c1e42091d0)
 * [ShareX](https://github.com/ShareX/ShareX/tree/c9a71ed00eda0e7c5a45237b9bcd3f8f614cda63)
 * [OpenRA](https://github.com/OpenRA/OpenRA/tree/920d00bbae9fa8e62387bbff705ca4bea6a26677)
+* [Jellyfin](https://github.com/jellyfin/jellyfin/tree/6c2eb5fc7e872a29b4a0951849681ae0764dbb8e)
 
 Through the querying functionality, researchers can explore this starting set, as well as any additional annotations they import to explore:
 * Code snippets for which annotators disagree regarding the presence or severity of a quality issue.
