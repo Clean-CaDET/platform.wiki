@@ -1,9 +1,19 @@
 The Code Model ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel)) is our abstract representation of the code graph and the metrics and features relevant for code smell detection. It presents a utility service that supports the main code quality analysis use case, as well as the use cases offered by the [*Dataset Explorer*](https://github.com/Clean-CaDET/platform/wiki/Module-Dataset-Explorer).
 
 ## Main Classes
-Below is a class diagram of the most significant segment of our CaDET code model ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel/CaDETModel)).
+Below is a class diagram of the most significant segment of our CaDET code model ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel/CaDETModel)). The CaDETModel using our CodeParser, which presents the second major package of this module ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel/CodeParsers)).
+
 [[/images/architecture/code-model.png|"Overview of the use cases supported by Clean CaDET"]]
 
+The _CaDETClass_ and _CaDETMember_ present the most sophisticated part of the CaDETModel. While the _CaDETClass_ maps to a class, the _CaDETMember_ maps to executable members of a class, such as a method, constructor, or property (i.e., getter/setter). These classes help build the code graph, and include:
+* The source code of the code snippet.
+* Structural connections, where a class has a list of _Fields_, a list of executable _Members_, links to its _Parent_ and _OuterClass_, while a CaDETMember knows its _ReturnType_, _Variables_, _Parameters_, and _Parent_.
+* Access and invocation connections, where the _CaDETMember_ knows which _Fields_ and _Accessors_ (including Mutators) it accesses, and which _Methods_ it invokes.
+* A collection of metrics described below.
+
+The _CaDETProject_ encapsulates the list of compiled classes, read from a folder or supplied as an array of strings to the CodeParser. It can optionally include any discovered syntax errors in the code and _CodeLocationLinks_.
+
+The _CodeLocationLinks_ map the discovered code snippets (i.e., classes and members) to specific files and lines of code. They are a utility used by the _Dataset Explorer_ to create more usable datasets. Each link enables easy access to the code snippet, as shown with this [CreateProjectWithCodeLinks method example](https://github.com/Clean-CaDET/platform/blob/74af0c747aeab8de45b3ca62ca7b705df09d8ce1/CodeModel/CodeModelFactory.cs#L38-L43).
 
 ## Code Metrics
 Currently, we support modest C# processing and metric extraction, where the full list of supported metrics can be found [here](https://github.com/Clean-CaDET/platform/blob/master/CodeModel/CaDETModel/CodeItems/CaDETMetrics.cs).
