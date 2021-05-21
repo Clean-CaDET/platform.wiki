@@ -1,7 +1,7 @@
 The Code Model ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel)) is our abstract representation of the code graph and the metrics and features relevant for code smell detection. It presents a utility service that supports the main code quality analysis use case, as well as the use cases offered by the [*Dataset Explorer*](https://github.com/Clean-CaDET/platform/wiki/Module-Dataset-Explorer).
 
 ## Main Classes
-Below is a class diagram of the most significant segment of our CaDET code model ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel/CaDETModel)). The CaDETModel using our CodeParser, which presents the second major package of this module ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel/CodeParsers)).
+Below is a class diagram of the most significant segment of our CaDET code model ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel/CaDETModel)). The CaDETModel is built from source code using our CodeParser, which presents the second major package of this module ([code link](https://github.com/Clean-CaDET/platform/tree/master/CodeModel/CodeParsers)).
 
 [[/images/architecture/code-model.png|"Overview of the use cases supported by Clean CaDET"]]
 
