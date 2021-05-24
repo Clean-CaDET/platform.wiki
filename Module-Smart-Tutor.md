@@ -28,7 +28,15 @@ Each _LearningObject_ presents a snippet of educational content such as a textua
 Our learning objects (LOs) can roughly be divided into two categories, based on the learner's interaction method - passive (i.e., _Text_, _Image_, _Video_) and interactive (i.e., _Question_, _ArrangeTask_, _Challenge_). The passive LOs are data structures, while the interactive LOs contain logic for evaluating the correctness and providing feedback for any submissions the learner makes.
 
 ### Challenges
-[Challenges](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/ContentModel/LearningObjects/Challenges) are interactive exercises that provide a training ground for real-world refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository).
+[Challenges](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/ContentModel/LearningObjects/Challenges) are interactive exercises that provide a training ground for real-world refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository). The following communication diagram illustrates the basic flow.
+
+[[/images/architecture/tutor-challenge-flow.png|"Challenge Flow"]]
+
+1. Using the supported plugins, the learner selects and submits their challenge solution in the form of source code.
+2. The service sends the code to the [Code Model](https://github.com/Clean-CaDET/platform/wiki/Module-Code-Model) to build our CaDETModel and identify any syntax errors.
+3. Provided there are no syntax errors, the Challenge evaluates the correctness of the submission by applying a series of fulfillment strategies. Each strategy applies a series of rules (e.g., determining the range of a particular code metric or the properties of some code snippet) and returns hints for each rule that is not fulfilled. The hints can reference learning object summaries.
+4. The service maps all learning object summaries (related to applicable hints and the solution) are sent to the Instructor to gather learning objects that are most suitable for the learner that made the submission.
+5. The evaluation outcome is returned to the plugin and displayed there.
 
 # Learner Model
 The [learner model](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/LearnerModel) hosts information related to the user. This includes an estimate of the user's current knowledge (discovered through progress tracking, testing, and event sourcing) and their personality traits (discovered through behavior patterns and grading of learning objects).
