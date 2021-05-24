@@ -1,3 +1,4 @@
 The [Smell Detector](https://github.com/Clean-CaDET/platform/tree/master/SmellDetector) module is charged with hosting and coordinating rule engines and machine learning models for code smell detection. The smell detection models are invoked through implementations of the IDetector interface, taking the CaDETProject as input, and outputting a set of identified issues.
 
+### Large Class and Long Method Rule Engines
 Currently, our platform implements rule engines for the Large Class and Long Method code smells, hosting rules collected by [Mayvan, Rasoolzadegan, and Jafari](https://onlinelibrary.wiley.com/doi/abs/10.1002/smr.2255).
