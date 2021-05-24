@@ -42,4 +42,7 @@ The glue that defines the Tutor's output is the [instructor model](https://githu
 To support a flexible design that can be easily expanded, the recommenders are defined behind the IInstructor interface. Multiple instructors are coordinated by the HybridInstructor class that also implements this interface.
 
 # Progress Model
-TODO
+The [progress model](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/ProgressModel) tracks the learner's progress while interacting with the Smart Tutor. It collects data that helps educators better define the learner's preferences and assess the overall quality of their learning objects. This includes:
+* The learner's feedback on particular learning objects. For example, when one student always downgrades images, they probably dislike this medium for delivering knowledge. On the other hand, when a particular image is downgraded by most students, it is probably of low quality and should be reworked.
+* The learner's submissions to interactive learning objects (i.e., questions, arrange tasks, challenges). Such data helps educators identify challenging and trivial questions based on the success rate, as well as the particular learner's perseverance (e.g., a learner that tries a challenge many time before viewing a solution).
+* The learner's progress through the knowledge nodes, identifying what the learner completed and what they have yet to access.
