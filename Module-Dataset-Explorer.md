@@ -79,3 +79,5 @@ The data preparation involves separating annotated instances into groups (a grou
 **Goal**: To determine which metrics violate the consistency of the annotations between annotators.
 
 The Platform executes the ANOVA test to determine the significance of the metrics concerning the assigned annotations. Data preparation is the same as in checking the consistency between annotators, but the test is performed for each metric separately.
+
+# User guide for DataSet Explorer console app
