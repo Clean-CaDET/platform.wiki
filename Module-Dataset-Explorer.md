@@ -3,6 +3,7 @@ Here we describe the [Dataset Explorer](https://github.com/Clean-CaDET/platform/
 1. Building an annotation-ready dataset and exporting it to an excel file.
 2. Determining dataset instances that require further annotations (e.g., those annotated by a single annotator or where there is no consensus for the final label).
 3. Calculating annotation consistency regarding code metrics for one or multiple annotators.
+4. Exporting an annotated dataset to excel files.
 
 The module works with the dataset entity, whose class diagram is given below.
 
@@ -62,7 +63,19 @@ The MANOVA test is executed for each annotator separately and each code smell se
 The data preparation involves separating annotated instances into groups (e.g., if the annotators have four levels of severity, then all annotations are split into four groups). The annotation (severity) is an independent variable, and the metrics are dependent variables. The following figure illustrates prepared data.
 [[/images/use-cases/dsexplorer-consistency-single-annotator-data.PNG]]
 
-### Calculating code metrics significance
+### Calculating code metrics significance for a single annotator
 **Goal**: To conclude whether the annotations of one annotator differ in terms of metric values - whether the metric values of the instances annotated by the same annotation are similar.
 
 The Platform executes the ANOVA test to determine the significance of the metrics concerning the assigned annotations. Data preparation is the same as in checking the consistency for one annotator, but the test is performed for each metric separately.
+
+### Calculating consistency between annotators
+**Goal**: To conclude whether the annotated instances differ in metrics'values for a particular severity - whether different annotators have assigned the same severity to similar instances.
+
+The MANOVA test is executed for each severity separately and each code smell separately. It is possible to run the test on one or more annotated projects. 
+
+The data preparation involves separating annotated instances into groups (a group for each annotator). The annotator is an independent variable, and the metrics are dependent variables.
+
+### Calculating code metrics significance between annotators
+**Goal**: To determine which metrics violate the consistency of the annotations between annotators.
+
+The Platform executes the ANOVA test to determine the significance of the metrics concerning the assigned annotations. Data preparation is the same as in checking the consistency between annotators, but the test is performed for each metric separately.
