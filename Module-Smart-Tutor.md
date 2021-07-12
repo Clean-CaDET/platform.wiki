@@ -38,6 +38,11 @@ Our learning objects (LOs) can roughly be divided into two categories, based on 
 4. The service maps all learning object summaries (related to applicable hints and the solution) are sent to the Instructor to gather learning objects that are most suitable for the learner that made the submission.
 5. The evaluation outcome is returned to the plugin and displayed there.
 
+## Populating Your Own Content Model
+Currently, the platform offers [three clean code lectures in Serbian](https://github.com/Clean-CaDET/platform/blob/master/SmartTutor/Database/Scripts/all.sql), and a [a single lecture in English](https://github.com/Clean-CaDET/platform/blob/master/SmartTutor/Database/Scripts/all%20-%20ENG.sql).
+
+By following the structure of the SQL script, educators can define their lectures and learning objects.
+
 # Learner Model
 The [learner model](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/LearnerModel) hosts information related to the user. This includes an estimate of the user's current knowledge (discovered through progress tracking, testing, and event sourcing) and their personality traits (discovered through behavior patterns and grading of learning objects).
 

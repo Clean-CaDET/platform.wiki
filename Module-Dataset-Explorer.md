@@ -3,6 +3,7 @@ Here we describe the [Dataset Explorer](https://github.com/Clean-CaDET/platform/
 1. Building an annotation-ready dataset and exporting it to an excel file.
 2. Determining dataset instances that require further annotations (e.g., those annotated by a single annotator or where there is no consensus for the final label).
 3. Calculating annotation consistency regarding code metrics for one or multiple annotators.
+4. Exporting an annotated dataset to excel files.
 
 The module works with the dataset entity, whose class diagram is given below.
 
@@ -27,8 +28,23 @@ The Dataset Explorer enables configurable building of a dataset that is ready fo
 The following figure illustrates an output of the described use case. Each code smell is represented by a single tab, where the heuristic columns are defined based on the heuristics model. The rows are populated from the prepared dataset, where each row is an instance from a project.
 [[/images/use-cases/dsexplorer-output.png]]
 
+# Determining dataset instances that require further annotations
+The result of the previous use case of building dataset is the created dataset. Annotators go through the initial annotation phase in which they populate severity and heuristics for dataset instances. This phase transforms the dataset to the draft state.
+
+After an initial annotation phase, the Platform determines whether dataset instances require additional annotations. The Platform will require additional annotations when:
+* Only one annotator annotated dataset instance - The Platform will find insufficiently annotated instances, after which the annotators need to perform additional annotation of these instances.
+* No consensus in the annotations for the final label (all annotators gave different labels) - Researchers discuss instances for which no agreement has been achieved and change the annotations to reach the missing consensus.
+
+The following figure illustrates the described life cycle of the dataset.
+
+[[/images/use-cases/dsexplorer-dataset-lifecycle.PNG]]
+
 # Annotation consistency regarding code metrics
-To calculate the consistency of the annotators, the Platform uses the MANOVA test. The MANOVA test (Multivariate Analysis of Variance) extends the ANOVA test (Analysis of Variance) and allows a combination of dependent variables to be considered instead of one. The Platform executes the ANOVA test to determine the significance of the metrics concerning the assigned annotations. The principle of the test and interpretation of the results is similar to the MANOVA test, except only one dependent variable is used.
+The Platform uses the MANOVA and ANOVA tests to calculate the annotation consistency. 
+
+The ANOVA test (Analysis of Variance) is a statistical method for determining a difference between two or more groups. Groups refer to different groups within the same independent variable. The null hypothesis of ANOVA is that there is no difference among group means. The alternate hypothesis is that at least one group differs significantly from the overall mean of the dependent variable. Only one dependent variable is used in the ANOVA test.
+
+The MANOVA test (Multivariate Analysis of Variance) extends the ANOVA test and allows a combination of dependent variables to be considered instead of one. The null hypothesis and the alternate hypothesis are the same as in the ANOVA test, except a combination of dependent variables is considered rather than one.
 
 For the test results interpretation, it is necessary to analyze the p-value, which represents the probability - the higher value provides stronger proof of the hypothesis (hypothesis: there is no statistically significant difference between the mean values). Researchers should compare p-value with the significance level α, which usually has a value of 0.05 (this value indicates a 5% risk that there is no relationship between dependent and independent variables). 
 
@@ -36,16 +52,32 @@ Interpretation of the results:
 * P-value ≤ α: If the p-value is less than or equal to the significance level, researchers can conclude that the differences in mean values are statistically significant.
 * P-value ≥ α: If the p-value is greater than or equal to the significance level, researchers cannot conclude that the differences in mean values are statistically significant.
 
+The following figure illustrates the described use case: Annotated data is prepared and sent for testing. The researchers interpret the test results according to the guidelines given above.
+[[/images/use-cases/dsexplorer-consistency-tests.PNG]]
+
 ### Calculating consistency for one annotator
 **Goal**: To conclude whether the annotations of one annotator differ in terms of metrics. More precisely, whether the values of the metrics affected the assigned annotation and whether the annotator was consistent when annotating (whether similar instances were marked with the same annotation).
 
-The MANOVA test is executed for each annotator separately and each code smell separately. It is possible to run the test on one or more annotated projects. The following figure illustrates the described use case. 
-[[/images/use-cases/dsexplorer-consistency-tests.PNG]]
+The MANOVA test is executed for each annotator separately and each code smell separately. It is possible to run the test on one or more annotated projects. 
 
 The data preparation involves separating annotated instances into groups (e.g., if the annotators have four levels of severity, then all annotations are split into four groups). The annotation (severity) is an independent variable, and the metrics are dependent variables. The following figure illustrates prepared data.
 [[/images/use-cases/dsexplorer-consistency-single-annotator-data.PNG]]
 
-### Calculating code metrics significance
+### Calculating code metrics significance for a single annotator
 **Goal**: To conclude whether the annotations of one annotator differ in terms of metric values - whether the metric values of the instances annotated by the same annotation are similar.
 
-Data preparation is the same as in checking the consistency for one annotator, but the test is performed for each metric separately.
+The Platform executes the ANOVA test to determine the significance of the metrics concerning the assigned annotations. Data preparation is the same as in checking the consistency for one annotator, but the test is performed for each metric separately.
+
+### Calculating consistency between annotators
+**Goal**: To conclude whether the annotated instances differ in metrics'values for a particular severity - whether different annotators have assigned the same severity to similar instances.
+
+The MANOVA test is executed for each severity separately and each code smell separately. It is possible to run the test on one or more annotated projects. 
+
+The data preparation involves separating annotated instances into groups (a group for each annotator). The annotator is an independent variable, and the metrics are dependent variables.
+
+### Calculating code metrics significance between annotators
+**Goal**: To determine which metrics violate the consistency of the annotations between annotators.
+
+The Platform executes the ANOVA test to determine the significance of the metrics concerning the assigned annotations. Data preparation is the same as in checking the consistency between annotators, but the test is performed for each metric separately.
+
+# User guide for DataSet Explorer console app
