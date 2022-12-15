@@ -123,6 +123,7 @@ For each instance from the project, it is possible to analyze several aspects, s
 
 3. Simultaneous annotation of instances by a group of annotators
 During annotation, the annotator fills in the annotation form.
+
 ![image](https://user-images.githubusercontent.com/15254876/207843926-120d96e6-b96b-4ce1-9afb-633d7ff5ee72.png)
 
 4. Determining dataset instances that require further annotations (e.g., those annotated by a single annotator or where there is no consensus for the final label).
